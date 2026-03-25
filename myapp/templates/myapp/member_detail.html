@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h3 class="card-title">{{ member.name }}</h3>
+            <p class="card-text"><strong>Email:</strong> {{ member.email }}</p>
+            <p class="card-text"><strong>Contact:</strong> {{ member.contact }}</p>
+            <p class="card-text"><strong>Address:</strong><br>{{ member.address|linebreaks }}</p>
+
+            <div class="mt-3 d-flex gap-2">
+                <a class="btn btn-dark" href="{% url 'edit_member' member.id %}">Edit</a>
+                <a class="btn btn-danger" href="{% url 'delete_member' member.id %}">Delete</a>
+                <a class="btn btn-secondary" href="{% url 'home' %}">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
