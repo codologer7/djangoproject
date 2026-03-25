@@ -30,7 +30,11 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', get_random_secret_key())
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 # Hostnames allowed by the app. Provide a comma-separated list in env.
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS',
+    'localhost,127.0.0.1,djangoproject-9iyc.onrender.com'
+).split(',')
+
 
 
 # Application definition
